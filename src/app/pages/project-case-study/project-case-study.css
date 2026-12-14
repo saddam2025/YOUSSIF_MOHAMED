@@ -1,0 +1,988 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   PROJECT CASE STUDY PAGE
+
+   Layout shape mirrors the "Featured Works" tabbed section so the visual
+   handoff from /#projects to /projects/:slug feels continuous: dark canvas,
+   Bricolage display headings, JetBrains Mono eyebrows, ".tabbed-tech-pill"-
+   style stack chips.
+
+   The `--cs-accent` custom property is set inline on .cs-page from
+   `project.color` so every project gets its own tint without per-project
+   CSS files.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:host {
+  display: block;
+  background: #0a0a0a;
+  color: #e6e6e6;
+  min-height: 100vh;
+}
+
+.cs-page {
+  --cs-accent: #0d9488;
+  --cs-bg: #0a0a0a;
+  --cs-bg-elev: #111111;
+  --cs-bg-elev-2: #161616;
+  --cs-border: #232323;
+  --cs-border-soft: #1f1f1f;
+  --cs-text-strong: rgba(255, 255, 255, 0.92);
+  --cs-text-body: #b3b3b3;
+  --cs-text-muted: #7a7a7a;
+
+  position: relative;
+  background: var(--cs-bg);
+  color: var(--cs-text-body);
+  padding: clamp(80px, 10vh, 120px) var(--spacing-x) clamp(60px, 9vh, 100px);
+  overflow: hidden;
+}
+
+/* Soft accent vignette in the top-left corner */
+.cs-page::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--cs-accent) 14%, transparent) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cs-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Breadcrumb ───────────────────────────────────────────────────────── */
+.cs-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(28px, 4vh, 48px);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cs-text-muted);
+}
+
+.cs-crumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cs-text-muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.cs-crumb-link:hover {
+  color: var(--cs-text-strong);
+}
+
+.cs-crumb-divider {
+  color: #3a3a3a;
+}
+
+.cs-crumb-current {
+  color: var(--cs-text-body);
+}
+
+/* ─── Hero ─────────────────────────────────────────────────────────────── */
+.cs-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 980px;
+  margin-bottom: clamp(40px, 6vh, 72px);
+}
+
+.cs-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cs-text-muted);
+}
+
+.cs-hero-stamp {
+  color: var(--cs-accent);
+  font-weight: 700;
+}
+
+.cs-hero-divider {
+  width: 20px;
+  height: 1px;
+  background: #2a2a2a;
+}
+
+.cs-hero-tag {
+  color: var(--cs-text-body);
+}
+
+.cs-hero-title {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(44px, 11vw, 144px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--cs-text-strong);
+  margin: 0;
+  word-break: break-word;
+}
+
+.cs-hero-dot {
+  color: var(--cs-accent);
+}
+
+.cs-hero-tagline {
+  font-family: var(--font-family-editorial), 'Instrument Serif', serif;
+  font-size: clamp(20px, 2.4vw, 28px);
+  line-height: 1.4;
+  font-style: italic;
+  color: #d4d4d4;
+  margin: 0;
+  max-width: 800px;
+}
+
+.cs-hero-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.cs-tech-pill {
+  display: inline-flex;
+  padding: 6px 12px;
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b0b0b0;
+  background: #1a1a1a;
+  border: 1px solid var(--cs-border);
+  border-radius: 999px;
+}
+
+.cs-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  font-family: var(--font-family-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-btn--primary {
+  background: var(--cs-accent);
+  color: #ffffff;
+  border: 1px solid var(--cs-accent);
+}
+
+.cs-btn--primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.cs-btn--ghost {
+  background: transparent;
+  color: var(--cs-text-strong);
+  border: 1px solid var(--cs-border);
+}
+
+.cs-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ─── Hero image ───────────────────────────────────────────────────────── */
+.cs-hero-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: #0d1117;
+  box-shadow:
+    0 40px 80px -30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px var(--cs-border);
+  margin-bottom: clamp(60px, 9vh, 110px);
+}
+
+.cs-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cs-hero-image-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 60%,
+    color-mix(in srgb, var(--cs-accent) 15%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── Section primitives ───────────────────────────────────────────────── */
+.cs-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(48px, 8vh, 96px) 0;
+  border-top: 1px solid var(--cs-border-soft);
+}
+
+.cs-section:first-of-type {
+  border-top: none;
+}
+
+.cs-section-head,
+.cs-narrative-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: clamp(32px, 5vh, 56px);
+  max-width: 760px;
+}
+
+.cs-eyebrow {
+  display: inline-block;
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cs-accent);
+}
+
+.cs-section-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(28px, 4.2vw, 52px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--cs-text-strong);
+  margin: 0;
+}
+
+/* ─── Overview + Stats ─────────────────────────────────────────────────── */
+.cs-overview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .cs-overview {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(48px, 6vw, 96px);
+  }
+}
+
+.cs-overview-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cs-overview-text {
+  font-family: var(--font-family-ui);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.65;
+  color: #cfcfcf;
+  margin: 0;
+}
+
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.cs-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px;
+  background: var(--cs-bg-elev);
+  border: 1px solid var(--cs-border);
+  border-radius: 14px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.cs-stat-card:hover {
+  border-color: color-mix(in srgb, var(--cs-accent) 40%, var(--cs-border));
+  transform: translateY(-3px);
+}
+
+.cs-stat-label {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cs-text-muted);
+}
+
+.cs-stat-value {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cs-text-strong);
+  letter-spacing: -0.02em;
+}
+
+/* ─── Narrative sections (Problem / Approach) ─────────────────────────── */
+.cs-narrative-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 820px;
+}
+
+.cs-narrative-body p {
+  font-family: var(--font-family-ui);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.75;
+  color: #cfcfcf;
+  margin: 0;
+}
+
+.cs-narrative--alt .cs-narrative-body p::first-letter {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 2.2em;
+  font-weight: 800;
+  float: left;
+  line-height: 0.95;
+  margin-right: 8px;
+  color: var(--cs-accent);
+}
+
+.cs-narrative--alt .cs-narrative-body p:not(:first-child)::first-letter {
+  font-family: inherit;
+  font-size: inherit;
+  float: none;
+  margin-right: 0;
+  color: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* ─── Architecture cards ──────────────────────────────────────────────── */
+.cs-arch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 720px) {
+  .cs-arch-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cs-arch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 26px;
+  background: var(--cs-bg-elev);
+  border: 1px solid var(--cs-border);
+  border-radius: 18px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.cs-arch-card:hover {
+  border-color: color-mix(in srgb, var(--cs-accent) 35%, var(--cs-border));
+  transform: translateY(-4px);
+}
+
+.cs-arch-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.cs-arch-num {
+  font-family: var(--font-family-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cs-accent);
+}
+
+.cs-arch-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cs-text-strong);
+  margin: 0;
+}
+
+.cs-arch-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cs-arch-items li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--font-family-ui);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cfcfcf;
+}
+
+.cs-arch-items li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--cs-accent);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.cs-arch-note {
+  font-family: var(--font-family-editorial), serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--cs-text-muted);
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px dashed #2a2a2a;
+}
+
+/* ─── Features grid ───────────────────────────────────────────────────── */
+.cs-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .cs-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .cs-features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cs-feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 22px;
+  background: var(--cs-bg-elev);
+  border: 1px solid var(--cs-border);
+  border-radius: 16px;
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+
+.cs-feature-card:hover {
+  border-color: color-mix(in srgb, var(--cs-accent) 35%, var(--cs-border));
+  background: var(--cs-bg-elev-2);
+  transform: translateY(-3px);
+}
+
+.cs-feature-num {
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cs-accent);
+}
+
+.cs-feature-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cs-text-strong);
+  margin: 0;
+}
+
+.cs-feature-desc {
+  font-family: var(--font-family-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b3b3b3;
+  margin: 0;
+}
+
+/* ─── Gallery ─────────────────────────────────────────────────────────── */
+.cs-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .cs-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cs-gallery-item {
+  position: relative;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0d1117;
+  border: 1px solid var(--cs-border);
+  aspect-ratio: 16 / 10;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-gallery-item:hover {
+  transform: translateY(-4px);
+}
+
+.cs-gallery-item--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 21 / 9;
+}
+
+.cs-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* ─── Challenges ──────────────────────────────────────────────────────── */
+.cs-challenges-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .cs-challenges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cs-challenge-card {
+  position: relative;
+  padding: 32px 28px 28px;
+  background: var(--cs-bg-elev);
+  border: 1px solid var(--cs-border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.cs-challenge-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--cs-accent);
+  opacity: 0.85;
+}
+
+.cs-challenge-quote {
+  position: absolute;
+  top: -10px;
+  right: 24px;
+  font-family: 'Bricolage Grotesque', serif;
+  font-size: 110px;
+  line-height: 1;
+  color: color-mix(in srgb, var(--cs-accent) 22%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.cs-challenge-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cs-text-strong);
+  margin: 0 0 10px;
+}
+
+.cs-challenge-desc {
+  font-family: var(--font-family-ui);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #c0c0c0;
+  margin: 0;
+}
+
+/* ─── Outcome ─────────────────────────────────────────────────────────── */
+.cs-outcome-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 880px;
+}
+
+.cs-outcome-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--cs-bg-elev);
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  font-family: var(--font-family-ui);
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.55;
+  color: #d0d0d0;
+}
+
+.cs-outcome-bullet {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  background: var(--cs-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cs-accent) 18%, transparent);
+}
+
+/* ─── Next / Back ─────────────────────────────────────────────────────── */
+.cs-next {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 0;
+}
+
+.cs-next-card {
+  --cs-next-color: var(--cs-accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--cs-bg-elev);
+  border: 1px solid var(--cs-border);
+  border-radius: 22px;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: border-color 0.35s ease, transform 0.35s ease;
+}
+
+.cs-next-card::after {
+  content: '';
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--cs-next-color) 22%, transparent) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+  opacity: 0.7;
+}
+
+.cs-next-card:hover {
+  border-color: color-mix(in srgb, var(--cs-next-color) 50%, var(--cs-border));
+  transform: translateY(-4px);
+}
+
+.cs-next-card:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(-30px);
+}
+
+.cs-next-card:hover .cs-next-arrow {
+  transform: translateX(8px);
+}
+
+.cs-next-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cs-next-arrow {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cs-border);
+  border-radius: 50%;
+  color: var(--cs-next-color);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-next-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--cs-text-strong);
+  margin: 0;
+}
+
+.cs-next-desc {
+  font-family: var(--font-family-editorial), serif;
+  font-style: italic;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.5;
+  color: #b8b8b8;
+  margin: 0;
+  max-width: 720px;
+}
+
+.cs-back-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding: 12px 0;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cs-text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.cs-back-all:hover {
+  color: var(--cs-text-strong);
+  border-bottom-color: var(--cs-accent);
+}
+
+.cs-back-all svg {
+  transition: transform 0.3s ease;
+}
+
+.cs-back-all:hover svg {
+  transform: translateX(6px);
+}
+
+/* ─── Tablet / Mobile ────────────────────────────────────────────────── */
+/* ─── Tablet (≤1023px) ─────────────────────────────────── */
+@media (max-width: 1023px) {
+  .cs-page {
+    padding-top: 96px;
+  }
+
+  .cs-section {
+    padding: clamp(40px, 7vh, 72px) 0;
+  }
+
+  .cs-section-head,
+  .cs-narrative-head {
+    margin-bottom: clamp(24px, 4vh, 40px);
+  }
+
+  .cs-hero {
+    margin-bottom: clamp(32px, 5vh, 56px);
+  }
+}
+
+/* ─── Mobile (≤640px) ─────────────────────────────────── */
+@media (max-width: 640px) {
+  .cs-page {
+    padding-top: 88px;
+    padding-bottom: 56px;
+  }
+
+  /* Breadcrumb — current page name drops to its own line */
+  .cs-breadcrumb {
+    font-size: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .cs-crumb-current {
+    width: 100%;
+    margin-top: 2px;
+  }
+
+  /* Hero meta — hide dividers so wrapped chips don't get awkward dashes */
+  .cs-hero-meta {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .cs-hero-divider {
+    display: none;
+  }
+
+  .cs-hero-tagline {
+    font-size: clamp(16px, 4.5vw, 20px);
+  }
+
+  /* CTAs — wrap to 2-up instead of squeezing 3 in one row */
+  .cs-hero-cta {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .cs-btn {
+    flex: 1 1 auto;
+    min-width: calc(50% - 6px);
+    justify-content: center;
+    padding: 11px 16px;
+    font-size: 12.5px;
+  }
+
+  /* Hero image — cap height so the banner isn't oversized on portrait phones */
+  .cs-hero-image {
+    border-radius: 14px;
+    max-height: 60vh;
+    margin-bottom: clamp(40px, 7vh, 72px);
+  }
+
+  .cs-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cs-stat-card {
+    padding: 16px 14px;
+  }
+
+  .cs-stat-value {
+    font-size: 20px;
+  }
+
+  .cs-narrative-body p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .cs-arch-card,
+  .cs-feature-card {
+    padding: 22px 18px;
+  }
+
+  .cs-challenge-card {
+    padding: 26px 22px 22px;
+  }
+
+  .cs-challenge-quote {
+    font-size: 80px;
+    right: 14px;
+    top: -6px;
+  }
+
+  /* Gallery — drop the wide aspect on mobile (single column anyway) */
+  .cs-gallery-item--wide {
+    aspect-ratio: 16 / 10;
+  }
+
+  .cs-outcome-list li {
+    padding: 16px;
+    font-size: 14.5px;
+  }
+
+  .cs-next-card {
+    padding: 22px;
+  }
+
+  .cs-next-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cs-next-title {
+    font-size: clamp(32px, 9vw, 56px);
+  }
+}
+
+/* ─── Extra small phones (≤380px) ─────────────────────── */
+@media (max-width: 380px) {
+  .cs-hero-title {
+    font-size: 40px;
+  }
+
+  .cs-btn {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .cs-arch-card,
+  .cs-feature-card,
+  .cs-stat-card {
+    padding: 16px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-btn,
+  .cs-stat-card,
+  .cs-arch-card,
+  .cs-feature-card,
+  .cs-gallery-item,
+  .cs-gallery-item img,
+  .cs-next-card,
+  .cs-next-arrow,
+  .cs-back-all svg {
+    transition: none !important;
+  }
+}

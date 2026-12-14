@@ -1,0 +1,136 @@
+<div
+  *ngIf="palette.isOpen()"
+  class="cmdp-backdrop"
+  data-lenis-prevent
+  (mousedown)="onBackdropClick($event)"
+  (keydown)="onKeydown($event)"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Command palette"
+>
+  <div class="cmdp-dialog" role="combobox" aria-expanded="true">
+    <!-- Search input -->
+    <div class="cmdp-search">
+      <svg
+        class="cmdp-search-icon"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        #searchInput
+        type="text"
+        class="cmdp-input"
+        placeholder="Search commands…"
+        [value]="query()"
+        (input)="query.set($any($event.target).value)"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Search commands"
+      />
+      <kbd class="cmdp-esc-hint" (mousedown)="palette.close()">esc</kbd>
+    </div>
+
+    <!-- Results -->
+    <div class="cmdp-results">
+      <ng-container *ngIf="grouped().length > 0; else empty">
+        <div *ngFor="let g of grouped()" class="cmdp-group">
+          <div class="cmdp-group-label">{{ g.group }}</div>
+          <ul class="cmdp-list" role="listbox">
+            <li
+              *ngFor="let cmd of g.items; let i = index"
+              class="cmdp-row"
+              [attr.data-selected]="isSelected(g.group, i)"
+              [class.cmdp-row--selected]="isSelected(g.group, i)"
+              (mousemove)="hoverSelect(g.group, i)"
+              (click)="run(cmd)"
+              role="option"
+              [attr.aria-selected]="isSelected(g.group, i)"
+            >
+              <span
+                class="cmdp-row-icon"
+                [style.color]="cmd.iconColor || null"
+                aria-hidden="true"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path [attr.d]="cmd.iconPath"></path>
+                </svg>
+              </span>
+              <span class="cmdp-row-body">
+                <span class="cmdp-row-label">{{ cmd.label }}</span>
+                <span *ngIf="cmd.hint" class="cmdp-row-hint">{{ cmd.hint }}</span>
+              </span>
+              <span class="cmdp-row-meta" aria-hidden="true">
+                <ng-container [ngSwitch]="cmd.kind">
+                  <svg
+                    *ngSwitchCase="'external'"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                  <span *ngSwitchCase="'route'" class="cmdp-row-arrow">↵</span>
+                  <span *ngSwitchCase="'section'" class="cmdp-row-arrow">↵</span>
+                  <span *ngSwitchCase="'copy'" class="cmdp-row-arrow">↵</span>
+                  <span *ngSwitchCase="'download'" class="cmdp-row-arrow">↵</span>
+                </ng-container>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </ng-container>
+
+      <ng-template #empty>
+        <div class="cmdp-empty">
+          <span class="cmdp-empty-title">No results for "{{ query() }}"</span>
+          <span class="cmdp-empty-hint">Try a section name, project, or "resume"</span>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Hint bar -->
+    <div class="cmdp-footer">
+      <div class="cmdp-hint">
+        <kbd>↑</kbd><kbd>↓</kbd>
+        <span>navigate</span>
+      </div>
+      <div class="cmdp-hint">
+        <kbd>↵</kbd>
+        <span>select</span>
+      </div>
+      <div class="cmdp-hint">
+        <kbd>{{ isMac() ? '⌘' : 'Ctrl' }}</kbd><kbd>K</kbd>
+        <span>toggle</span>
+      </div>
+    </div>
+
+    <!-- Toast for copy / download -->
+    <div *ngIf="toast()" class="cmdp-toast" role="status">{{ toast() }}</div>
+  </div>
+</div>

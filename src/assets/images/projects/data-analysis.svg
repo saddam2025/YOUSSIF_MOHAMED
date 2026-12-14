@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="72" y1="28" x2="1115" y2="740" gradientUnits="userSpaceOnUse"><stop stop-color="#142321"/><stop offset="1" stop-color="#090d0d"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#51e0c4"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+  </defs>
+  <rect width="1200" height="760" rx="30" fill="url(#bg)"/>
+  <path d="M0 114h1200" stroke="#fff" stroke-opacity=".09"/>
+  <circle cx="48" cy="57" r="9" fill="#ff6d68"/><circle cx="80" cy="57" r="9" fill="#f1c75b"/><circle cx="112" cy="57" r="9" fill="#53c99b"/>
+  <text x="160" y="65" fill="#f5f7f6" font-family="Arial,sans-serif" font-size="22" font-weight="700">BUSINESS INTELLIGENCE</text>
+  <text x="72" y="177" fill="#f5f7f6" font-family="Arial,sans-serif" font-size="42" font-weight="700">Sales performance</text>
+  <text x="74" y="211" fill="#9da9a6" font-family="Arial,sans-serif" font-size="19">Explore trends, products and regional results</text>
+  <g font-family="Arial,sans-serif"><rect x="72" y="252" width="320" height="126" rx="16" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".09"/><rect x="418" y="252" width="320" height="126" rx="16" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".09"/><rect x="764" y="252" width="364" height="126" rx="16" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".09"/>
+  <text x="98" y="294" fill="#9da9a6" font-size="17">TOTAL REVENUE</text><text x="98" y="348" fill="#f5f7f6" font-size="38" font-weight="700">$1.28M</text><text x="444" y="294" fill="#9da9a6" font-size="17">ORDERS</text><text x="444" y="348" fill="#f5f7f6" font-size="38" font-weight="700">18,642</text><text x="790" y="294" fill="#9da9a6" font-size="17">GROWTH</text><text x="790" y="348" fill="#55d6b9" font-size="38" font-weight="700">+12.8%</text></g>
+  <rect x="72" y="408" width="660" height="290" rx="16" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="98" y="450" fill="#f5f7f6" font-family="Arial,sans-serif" font-size="20" font-weight="700">Revenue by month</text>
+  <g stroke="#fff" stroke-opacity=".08"><path d="M104 500h594M104 548h594M104 596h594M104 644h594"/></g>
+  <path d="m110 621 76-36 76 15 76-62 76 20 76-73 76 18 76-48 76 24" stroke="url(#teal)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#51e0c4"><circle cx="110" cy="621" r="6"/><circle cx="186" cy="585" r="6"/><circle cx="262" cy="600" r="6"/><circle cx="338" cy="538" r="6"/><circle cx="414" cy="558" r="6"/><circle cx="490" cy="485" r="6"/><circle cx="566" cy="503" r="6"/><circle cx="642" cy="455" r="6"/><circle cx="718" cy="479" r="6"/></g>
+  <rect x="758" y="408" width="370" height="290" rx="16" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".08"/><text x="786" y="450" fill="#f5f7f6" font-family="Arial,sans-serif" font-size="20" font-weight="700">Top categories</text>
+  <g font-family="Arial,sans-serif" font-size="16" fill="#bbc4c1"><text x="788" y="504">Bikes</text><text x="788" y="559">Accessories</text><text x="788" y="614">Clothing</text><text x="788" y="669">Components</text></g>
+  <g><rect x="900" y="485" width="195" height="17" rx="8" fill="#ffffff" fill-opacity=".09"/><rect x="900" y="485" width="166" height="17" rx="8" fill="#51d6ba"/><rect x="900" y="540" width="195" height="17" rx="8" fill="#ffffff" fill-opacity=".09"/><rect x="900" y="540" width="127" height="17" rx="8" fill="#42bba6"/><rect x="900" y="595" width="195" height="17" rx="8" fill="#ffffff" fill-opacity=".09"/><rect x="900" y="595" width="92" height="17" rx="8" fill="#348e82"/><rect x="900" y="650" width="195" height="17" rx="8" fill="#ffffff" fill-opacity=".09"/><rect x="900" y="650" width="65" height="17" rx="8" fill="#286c64"/></g>
+</svg>

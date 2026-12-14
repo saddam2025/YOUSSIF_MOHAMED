@@ -1,0 +1,43 @@
+{
+  "name": "Youssef Mohamed Abdelazim — Data Analyst",
+  "short_name": "Youssef Mohamed",
+  "description": "Aspiring data analyst and BI practitioner using Python, SQL, Excel, Power Query, and Power BI.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0d9488",
+  "categories": ["portfolio", "business", "data-analysis"],
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/assets/images/favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/images/favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Featured Projects",
+      "short_name": "Projects",
+      "url": "/#projects",
+      "description": "Jump straight to the work"
+    },
+    {
+      "name": "Get in touch",
+      "short_name": "Contact",
+      "url": "/#contact",
+      "description": "Send a message"
+    }
+  ]
+}

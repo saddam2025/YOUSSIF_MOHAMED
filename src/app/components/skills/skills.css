@@ -1,0 +1,247 @@
+:host {
+  display: block;
+  width: 100%;
+  padding-left: var(--spacing-x);
+  padding-right: var(--spacing-x);
+  overflow: hidden;
+}
+
+/* ── Section Header ─────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--text-title-grey);
+}
+
+.section-heading {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif !important;
+  font-size: clamp(40px, 9vw, 110px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--text-dark);
+}
+
+
+/* ════════════════════════════════════════════════════════════════
+   Dark Category Grid
+   ════════════════════════════════════════════════════════════════ */
+
+/* Full-bleed — extend by exactly the host's padding on each side */
+.dk-wrap {
+  position: relative;
+  width: calc(100% + var(--spacing-x) * 2);
+  margin-left:  calc(-1 * var(--spacing-x));
+  margin-right: calc(-1 * var(--spacing-x));
+  background: #0a0a0a;
+  border-top:    1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* 6-col grid → row 1 = 2 panels (span 3), row 2 = 3 panels (span 2)        */
+/* 1px gap trick — grid background = line colour                            */
+.dk-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Row 1 — first 2 panels each span 3 of 6 columns */
+.dk-panel:nth-child(-n + 2) { grid-column: span 3; }
+
+/* Row 2 — last 3 panels each span 2 of 6 columns */
+.dk-panel:nth-child(n + 3)  { grid-column: span 2; }
+
+.dk-panel {
+  background: #0a0a0a;
+  padding: 52px 48px 60px;
+  transition: background 0.2s ease;
+}
+
+/* Outer-edge panels re-apply the page's horizontal margin so content lines up */
+.dk-panel:nth-child(1),       /* Frontend — top-left  */
+.dk-panel:nth-child(3) {      /* Backend  — bottom-left */
+  padding-left: var(--spacing-x);
+}
+
+.dk-panel:nth-child(2),       /* Language — top-right    */
+.dk-panel:nth-child(5) {      /* Database — bottom-right */
+  padding-right: var(--spacing-x);
+}
+
+/* Tablet — collapse the 6-col grid into a balanced 2-col layout.
+   With 5 panels we get 2 + 2 + 1; the orphan panel spans the row so it
+   doesn't sit awkwardly at half width. */
+@media (max-width: 1023px) and (min-width: 641px) {
+  .dk-grid { grid-template-columns: repeat(2, 1fr); }
+  .dk-panel:nth-child(n) {
+    grid-column: span 1;
+    padding: 44px 36px 48px;
+  }
+  .dk-panel:nth-child(odd)  { padding-left:  var(--spacing-x); }
+  .dk-panel:nth-child(even) { padding-right: var(--spacing-x); }
+  .dk-panel:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    padding-left:  var(--spacing-x);
+    padding-right: var(--spacing-x);
+  }
+}
+
+/* Mobile — 2-up panel grid: Frontend + Backend, Language + State, Database (full row) */
+@media (max-width: 640px) {
+  .dk-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dk-panel:nth-child(n) {
+    grid-column: span 1;
+    padding: 22px 18px 26px;
+  }
+
+  /* Re-order categories.
+     Source order:  1=Frontend, 2=Language, 3=Backend, 4=State, 5=Database
+     Desired order: 1=Frontend, 2=Backend,  3=Language, 4=State, 5=Database */
+  .dk-panel:nth-child(1) { order: 1; }  /* Frontend  */
+  .dk-panel:nth-child(3) { order: 2; }  /* Backend   */
+  .dk-panel:nth-child(2) { order: 3; }  /* Language  */
+  .dk-panel:nth-child(4) { order: 4; }  /* State     */
+  .dk-panel:nth-child(5) {              /* Database  */
+    order: 5;
+    grid-column: 1 / -1;
+    padding-left: var(--spacing-x);
+    padding-right: var(--spacing-x);
+  }
+
+  /* Left-edge & right-edge panels get the host's outer spacing */
+  .dk-panel:nth-child(1) { padding-left:  var(--spacing-x); }   /* Frontend  — left edge */
+  .dk-panel:nth-child(3) { padding-right: var(--spacing-x); }   /* Backend   — right edge */
+  .dk-panel:nth-child(2) { padding-left:  var(--spacing-x); }   /* Language  — left edge */
+  .dk-panel:nth-child(4) { padding-right: var(--spacing-x); }   /* State     — right edge */
+
+  .dk-head-title {
+    font-size: 11px;
+    margin-bottom: 14px;
+    letter-spacing: 0.1em;
+  }
+  .dk-name { font-size: 12.5px; }
+  .dk-item { padding: 6px 0; gap: 10px; }
+  .dk-icon-wrap, .dk-icon { width: 18px; height: 18px; }
+  .dk-list { gap: 2px; }
+
+  /* Database panel spans full width — its items can use 2 columns */
+  .dk-panel:nth-child(5) .dk-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 0;
+  }
+}
+
+/* ── Category header ── */
+.dk-head-title {
+  font-family: var(--font-family-dm);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 32px;
+}
+
+/* ── Skill list ── */
+.dk-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Default item state is VISIBLE — so nothing can ever leave items stuck invisible */
+.dk-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  cursor: default;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-delay: calc(var(--chip-i, 0) * 60ms + 0.1s);
+}
+
+/* Pre-entrance state — only applies until the wrap gets `.dk-animated` */
+.dk-wrap:not(.dk-animated) .dk-item {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+/* ── Icon ── */
+.dk-icon-wrap {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon rendered as an SVG mask so `background` controls the fill colour */
+.dk-icon {
+  width: 22px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.4);
+  mask-image: var(--mask-img);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-image: var(--mask-img);
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  transition: background 0.25s ease;
+}
+
+/* On hover, fill switches to the skill's brand colour */
+.dk-item:hover .dk-icon {
+  background: var(--brand-color, #fff);
+}
+
+/* Letter fallback for RxJS / NgRx */
+.dk-icon-letter {
+  font-family: var(--font-family-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.3);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  letter-spacing: 0;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.dk-item:hover .dk-icon-letter {
+  color: var(--brand-color, #fff);
+  border-color: var(--brand-color, #fff);
+}
+
+/* ── Skill name ── */
+.dk-name {
+  font-family: var(--font-family-mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+.dk-item:hover .dk-name { color: rgba(255, 255, 255, 0.88); }
