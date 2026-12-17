@@ -54,25 +54,31 @@
 .min-right {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .min-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  color: #525252;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #0f766e;
+  background: #e6f4f1;
+  border: 1px solid #b7dfd8;
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 
 .min-icon:hover {
-  background: #f2f2f0;
-  color: #0a0a0a;
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+  transform: translateY(-2px);
 }
+
+.min-icon svg { width: 19px; height: 19px; }
 
 @media (max-width: 480px) {
   .min-inner {

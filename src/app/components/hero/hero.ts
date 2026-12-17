@@ -3,6 +3,9 @@ import { Component, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID } from '@angu
 import { SmoothScrollService } from '../../core/smooth-scroll.service';
 import { PROJECTS } from '../projects/projects.data';
 
+const RESUME_URL = 'assets/resume/resume.pdf';
+const RESUME_FILENAME = 'Youssef-Mohamed-Abdelazim-CV.pdf';
+
 @Component({
   selector: 'app-hero',
   standalone: true,
@@ -138,7 +141,7 @@ export class HeroComponent implements OnInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) return;
 
     try {
-      const response = await fetch('assets/resume/resume.pdf');
+      const response = await fetch(RESUME_URL);
       if (!response.ok) throw new Error(`Resume not found (${response.status})`);
 
       const blob    = await response.blob();
@@ -146,7 +149,7 @@ export class HeroComponent implements OnInit, OnDestroy {
 
       const link = document.createElement('a');
       link.href = blobUrl;
-      link.download = 'Youssef-Mohamed-Abdelazim-CV.pdf';
+      link.download = RESUME_FILENAME;
       link.style.display = 'none';
       document.body.appendChild(link);
       link.click();
@@ -155,7 +158,7 @@ export class HeroComponent implements OnInit, OnDestroy {
       setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     } catch (err) {
       console.error('Resume download failed:', err);
-      window.open('assets/resume/resume.pdf', '_blank');
+      window.open(RESUME_URL, '_blank');
     }
   }
 }
