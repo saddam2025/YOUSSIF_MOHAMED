@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 // Replace the three placeholder strings below with your real values.
 const EMAILJS_SERVICE_ID  = 'service_c5av50n';
 const EMAILJS_TEMPLATE_ID = 'template_j557mk6';
-const EMAILJS_PUBLIC_KEY  = 'cgHGqDumojSHBjyq1';
+const EMAILJS_PUBLIC_KEY  = 'P0ox1Oa8_IaAPQxM9';
 
 // Path to the resume file inside src/assets (Angular serves it from /assets/...)
 // Update the extension if you upload a different file type (.pdf, .docx, etc.)
