@@ -305,6 +305,7 @@
 }
 
 .hero-social-link svg { width: 19px; height: 19px; }
+.hero-social-link svg.drive-logo { width: 23px; height: 21px; }
 
 /* ─── RIGHT COLUMN ─────────────────────────────────── */
 .hero-right {

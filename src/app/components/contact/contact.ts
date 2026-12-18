@@ -8,8 +8,8 @@ import { FormsModule } from '@angular/forms';
 // 3. Create an email template → copy Template ID
 // 4. Go to Account → API Keys → copy Public Key
 // Replace the three placeholder strings below with your real values.
-const EMAILJS_SERVICE_ID  = 'service_wnhce05';
-const EMAILJS_TEMPLATE_ID = 'template_c2yib6i';
+const EMAILJS_SERVICE_ID  = 'service_c5av50n';
+const EMAILJS_TEMPLATE_ID = 'template_j557mk6';
 const EMAILJS_PUBLIC_KEY  = 'cgHGqDumojSHBjyq1';
 
 // Path to the resume file inside src/assets (Angular serves it from /assets/...)
@@ -87,7 +87,8 @@ export class Contact implements OnInit, AfterViewInit {
       );
       this.sent = true;
       this.form = { name: '', email: '', message: '' };
-    } catch {
+    } catch (error) {
+      console.error('EmailJS send failed:', error);
       this.sendError = true;
     } finally {
       this.sending = false;

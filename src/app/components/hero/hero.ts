@@ -30,7 +30,7 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   // Tech marquee — duplicated in template for seamless scroll
   techStack = [
-    'PYTHON', 'SQL', 'POWER BI', 'EXCEL', 'POWER QUERY',
+    'PYTHON', 'SQL', 'EXCEL', 'POWER BI', 'POWER QUERY',
     'PANDAS', 'DATA CLEANING', 'EDA', 'SQL SERVER', 'GOOGLE COLAB',
   ];
 

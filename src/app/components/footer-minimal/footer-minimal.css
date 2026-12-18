@@ -79,6 +79,7 @@
 }
 
 .min-icon svg { width: 19px; height: 19px; }
+.min-icon svg.drive-logo { width: 22px; height: 20px; }
 
 @media (max-width: 480px) {
   .min-inner {

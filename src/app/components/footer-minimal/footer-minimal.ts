@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 export class FooterMinimal {
   currentYear = new Date().getFullYear();
   email       = 'programming20062024@gmail.com';
-  linkedinUrl = 'https://linkedin.com/';
-  githubUrl   = 'https://github.com/';
+  linkedinUrl = 'https://www.linkedin.com/in/youssef-mohamed-9204383aa';
+  githubUrl   = 'https://github.com/programming20062024';
+  driveUrl    = 'https://drive.google.com/drive/folders/1-eFJw59JeK7EEUoGmSSVvSSfwSbFa6qx?usp=drive_link';
 }
